@@ -69,6 +69,47 @@
 .log-side-note__meta { display: flex; justify-content: space-between; color: var(--log-muted); font-size: 10px; }
 .log-side-note__meta > span { color: var(--efu-main); font-size: 15px; }
 
+/* Category index between the reading desk and the entry list. */
+.log-nav { padding-top: 38px; }
+.log-nav__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.log-nav-card { display: flex; gap: 15px; align-items: flex-start; min-width: 0; padding: 20px 24px; transition: background .18s; }
+.log-nav-card:nth-child(3n + 1) { padding-left: 0; }
+.log-nav-card:nth-child(3n) { padding-right: 0; }
+.log-nav-card:nth-child(3n + 2), .log-nav-card:nth-child(3n + 3) { border-left: 1px solid var(--log-rule); }
+.log-nav-card:nth-child(n + 4) { border-top: 1px solid var(--log-rule); }
+.log-nav-card__no { color: var(--efu-main); font-size: 10px; line-height: 1.6; }
+.log-nav-card__body { display: grid; gap: 4px; min-width: 0; }
+.log-nav-card__body small { color: var(--log-muted); font-size: 9px; letter-spacing: .1em; }
+.log-nav-card__body strong { color: var(--efu-fontcolor); font-size: 15px; font-weight: 600; }
+.log-nav-card__body > span { color: var(--log-muted); font-size: 10px; }
+.log-nav-card:hover { background: #171513; }
+.log-nav-card:hover strong, .log-nav-card:hover .log-arrow { color: var(--efu-main); }
+
+/* Home shooting stars: fixed accent-tinted overlay, muted and pointer-agnostic. */
+.log-meteors { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.log-meteor { position: absolute; width: 2px; height: 2px; background: var(--efu-main); border-radius: 50%; box-shadow: 0 0 6px rgba(200, 211, 84, .45); opacity: 0; animation: log-meteor-fall 12s linear infinite; }
+.log-meteor::before { position: absolute; top: 50%; left: 0; width: 130px; height: 1px; content: ""; background: linear-gradient(90deg, rgba(200, 211, 84, .6), transparent); transform: translateY(-50%); }
+.log-meteor:nth-child(1) { top: -4%; left: 66%; animation-duration: 7s; animation-delay: 0s; }
+.log-meteor:nth-child(2) { top: 10%; left: 86%; animation-duration: 9s; animation-delay: 0.8s; }
+.log-meteor:nth-child(3) { top: -8%; left: 42%; animation-duration: 8s; animation-delay: 1.6s; }
+.log-meteor:nth-child(4) { top: 18%; left: 24%; animation-duration: 11s; animation-delay: 2.5s; }
+.log-meteor:nth-child(5) { top: -2%; left: 78%; animation-duration: 7.5s; animation-delay: 3.3s; }
+.log-meteor:nth-child(6) { top: 6%; left: 54%; animation-duration: 9.5s; animation-delay: 4.1s; }
+.log-meteor:nth-child(7) { top: -6%; left: 30%; animation-duration: 8.5s; animation-delay: 5s; }
+.log-meteor:nth-child(8) { top: 14%; left: 92%; animation-duration: 10s; animation-delay: 5.8s; }
+.log-meteor:nth-child(9) { top: -10%; left: 58%; animation-duration: 6.5s; animation-delay: 6.6s; }
+.log-meteor:nth-child(10) { top: 22%; left: 12%; animation-duration: 11.5s; animation-delay: 7.5s; }
+.log-meteor:nth-child(11) { top: 2%; left: 72%; animation-duration: 8s; animation-delay: 8.3s; }
+.log-meteor:nth-child(12) { top: -4%; left: 48%; animation-duration: 9s; animation-delay: 9.1s; }
+.log-meteor:nth-child(even)::before { width: 158px; }
+@keyframes log-meteor-fall {
+  0% { opacity: 0; transform: rotate(-45deg) translate3d(0, 0, 0); }
+  2% { opacity: .55; }
+  20% { opacity: .55; }
+  26% { opacity: 0; transform: rotate(-45deg) translate3d(-8vmax, 0, 0); }
+  100% { opacity: 0; transform: rotate(-45deg) translate3d(-8vmax, 0, 0); }
+}
+
 /* Log rows keep the original list, with real chronological entry numbers. */
 #recent-posts { padding-top: 38px; }
 #recent-posts::before { display: none; }
@@ -108,6 +149,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   .log-colophon { padding-left: 22px; }
   .log-colophon__count strong { font-size: 49px; }
   .log-section-link { padding-left: 18px; padding-right: 18px; gap: 10px; }
+  .log-nav-card { gap: 10px; padding-left: 18px; padding-right: 18px; }
 }
 @media (max-width: 768px) {
   #nav #site-name .title { font-size: 15px !important; }
@@ -146,6 +188,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   .log-side-note + .log-side-note { padding: 18px 0 18px 15px; border-top: 0; border-left: 1px solid var(--log-rule); }
   .log-side-note h3 { font-size: 12px; }
   .log-side-note .log-kicker { font-size: 8px; letter-spacing: .02em; }
+  .log-nav { padding-top: 28px; }
+  .log-nav__grid { grid-template-columns: 1fr; }
+  .log-nav-card { align-items: center; padding: 14px 0; gap: 15px; }
+  .log-nav-card:nth-child(3n + 2), .log-nav-card:nth-child(3n + 3) { border-left: 0; }
+  .log-nav-card:nth-child(n + 2) { border-top: 1px solid #2c2926; }
+  .log-nav-card__body { grid-template-columns: 110px minmax(0, 1fr); column-gap: 12px; align-items: center; }
+  .log-nav-card__body small { grid-column: 1; grid-row: 1; font-size: 8px; }
+  .log-nav-card__body strong { grid-column: 1; grid-row: 2; font-size: 13px; }
+  .log-nav-card__body > span { grid-column: 2; grid-row: 1 / span 2; font-size: 9px; }
+  .log-meteor:nth-child(n + 9) { display: none; }
   #recent-posts { padding-top: 28px; }
   .recent-post-item > .recent-post-info { grid-template-columns: 35px minmax(0, 1fr); padding: 20px 0; row-gap: 10px; }
   .recent-post-item::before { top: 22px; left: 0; font-size: 9px; }
@@ -162,6 +214,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   #nav #randomPost_button { display: none; }
   .log-masthead h1 { font-size: 37px; }
   .log-section-link__body { grid-template-columns: 90px minmax(0, 1fr); }
+  .log-nav-card__body { grid-template-columns: 90px minmax(0, 1fr); }
   .log-colophon { gap: 8px 12px; }
   .log-colophon__count { gap: 9px; }
   .log-colophon__count strong { font-size: 36px; }
@@ -169,5 +222,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .log-masthead *, .log-reading *, .recent-post-item, .movie-card img { transition: none !important; }
+  .log-masthead *, .log-reading *, .log-nav *, .recent-post-item, .movie-card img { transition: none !important; }
+  .log-meteors { display: none; }
 }
