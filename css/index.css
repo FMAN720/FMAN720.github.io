@@ -2690,15 +2690,10 @@ body {
   background: var(--efu-background);
   color: var(--efu-fontcolor);
   font-size: 16px;
-  font-family: Cascadia Mono, JetBrains Mono, SFMono-Regular, Consolas, Liberation Mono, Microsoft YaHei, monospace;
+  font-family: Arial, PingFang SC, Microsoft YaHei, sans-serif;
   line-height: 2;
   -webkit-tap-highlight-color: transparent;
   margin: 0;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-  -webkit-user-select: none;
 }
 * {
   -webkit-box-sizing: border-box;
@@ -10334,7 +10329,7 @@ span.tagsPageCount {
   padding: 0.5rem;
   text-align: center;
   font-size: 14px;
-  font-family: Cascadia Mono, JetBrains Mono, SFMono-Regular, Consolas, Liberation Mono, Microsoft YaHei, monospace;
+  font-family: Arial, PingFang SC, Microsoft YaHei, sans-serif;
 }
 @media screen and (max-width: 768px) {
   #body-wrap.error #error-wrap .error-content .error-info {
@@ -15259,11 +15254,11 @@ div#banners .bannerText {
   pointer-events: none;
 }
 [data-theme=dark] {
-  --efu-theme: #c8d354;
-  --efu-theme-op: rgba(200,211,84,0.137);
-  --efu-theme-op-deep: rgba(200,211,84,0.867);
-  --efu-theme-none: rgba(200,211,84,0);
-  --efu-nav-hover-text: #11100f;
+  --efu-theme: #a04b35;
+  --efu-theme-op: rgba(160,75,53,0.137);
+  --efu-theme-op-deep: rgba(160,75,53,0.867);
+  --efu-theme-none: rgba(160,75,53,0);
+  --efu-nav-hover-text: #faf9f5;
   --efu-blue: #0084ff;
   --efu-red: #ff3842;
   --efu-pink: #d44040;
@@ -15307,12 +15302,12 @@ div#banners .bannerText {
   --efu-background: #18171d;
 }
 [data-theme=light] {
-  --efu-theme: #c8d354;
-  --efu-theme-op: rgba(200,211,84,0.137);
-  --efu-theme-op-deep: rgba(200,211,84,0.867);
+  --efu-theme: #a04b35;
+  --efu-theme-op: rgba(160,75,53,0.137);
+  --efu-theme-op-deep: rgba(160,75,53,0.867);
   --efu-theme-op-light: rgba(66,89,239,0.051);
-  --efu-theme-none: rgba(200,211,84,0);
-  --efu-nav-hover-text: #11100f;
+  --efu-theme-none: rgba(160,75,53,0);
+  --efu-nav-hover-text: #faf9f5;
   --efu-blue: #425aef;
   --efu-red: #f04a63;
   --efu-pink: #ff7c7c;
