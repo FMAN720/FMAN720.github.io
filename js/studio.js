@@ -334,8 +334,8 @@
   }
 
   function initDecadeProgress() {
-    var start = new Date('2025-01-01T00:00:00Z').getTime();
-    var end = new Date('2029-01-01T00:00:00Z').getTime();
+    var start = new Date('2025-09-08T00:00:00+08:00').getTime();
+    var end = new Date('2029-06-30T23:59:59+08:00').getTime();
     var now = Date.now();
     var totalDays = Math.round((end - start) / 86400000);
     var elapsed = Math.max(0, Math.min(totalDays, Math.floor((now - start) / 86400000) + 1));
@@ -1411,7 +1411,7 @@
       } else if (cmd === 'whoami') {
         print('FMAN720 · 算法训练 / 后端工程 / 电影札记 / 深夜复盘');
         print('Main Quest: Java + Spring Boot + MySQL + AI Agent');
-        print('University Four-Year Pledge: 2025.01.01 -> 2029.01.01 (无限进步，无限行动)');
+        print('University Four-Year Pledge: 2025.09.08 -> 2029.06.30 (无限进步，无限行动)');
       } else if (cmd === 'fortune') {
         var f = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
         print('[' + f.tier + '] 宜：' + f.good + ' | 忌：' + f.avoid, 'is-accent');
